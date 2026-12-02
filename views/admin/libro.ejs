@@ -19,6 +19,11 @@
           <div class="campo"><label for="boton_texto">Texto del botón</label><input type="text" id="boton_texto" name="boton_texto" value="<%= l.boton_texto %>"></div>
         </div>
         <div class="campo"><label for="boton_enlace">Enlace del botón</label><input type="url" id="boton_enlace" name="boton_enlace" value="<%= l.boton_enlace %>" placeholder="https://"></div>
+        <div class="fila" style="border-top:1px solid #ECE6DB;padding-top:20px">
+          <div class="campo"><label for="boton2_texto">Segundo botón: texto <span class="ayuda">(opcional, ej.: Comprar directo conmigo)</span></label><input type="text" id="boton2_texto" name="boton2_texto" value="<%= l.boton2_texto || '' %>"></div>
+          <div class="campo"><label for="boton2_precio">Segundo botón: precio</label><input type="text" id="boton2_precio" name="boton2_precio" value="<%= l.boton2_precio || '' %>"></div>
+        </div>
+        <div class="campo"><label for="boton2_enlace">Segundo botón: enlace <span class="ayuda">(para tu Instagram: https://ig.me/m/escribir.a.la.vena · déjalo vacío para no mostrarlo)</span></label><input type="url" id="boton2_enlace" name="boton2_enlace" value="<%= l.boton2_enlace || '' %>" placeholder="https://"></div>
         <div class="fila">
           <div class="campo"><label for="color">Color del libro</label><input type="text" id="color" name="color" value="<%= l.color %>" placeholder="#1C1B19"></div>
           <div class="campo"><label for="orden">Orden <span class="ayuda">(1 aparece primero)</span></label><input type="number" id="orden" name="orden" value="<%= l.orden %>"></div>
