@@ -300,7 +300,7 @@ app.get('/admin/libros', exigirAdmin, async (req, res) => {
 });
 
 app.get('/admin/libros/nuevo', exigirAdmin, (req, res) =>
-  res.render('admin/libro', { titulo: 'Nuevo libro', seccion: 'libros', l: { id: null, titulo: '', categoria: '', etiqueta: '', sinopsis: '', descripcion: '', cita: '', ficha: '', precio: '', boton_texto: 'Comprar', boton_enlace: '', color: '#1C1B19', orden: 10, visible: true, portada_id: null, adelanto_titulo: '', adelanto: '' } }));
+  res.render('admin/libro', { titulo: 'Nuevo libro', seccion: 'libros', l: { id: null, titulo: '', categoria: '', etiqueta: '', sinopsis: '', descripcion: '', cita: '', ficha: '', precio: '', boton_texto: 'Comprar', boton_enlace: '', color: '#1C1B19', orden: 10, visible: true, portada_id: null, adelanto_titulo: '', adelanto: '', boton2_texto: '', boton2_precio: '', boton2_enlace: '' } }));
 
 app.get('/admin/libros/:id', exigirAdmin, async (req, res, next) => {
   const r = await q('SELECT * FROM libros WHERE id=$1', [parseInt(req.params.id, 10) || 0]);
@@ -315,17 +315,19 @@ app.post('/admin/libros/guardar', exigirAdmin, subir.single('portada'), async (r
   const color = /^#[0-9a-fA-F]{6}$/.test(b.color || '') ? b.color : '#1C1B19';
   const vals = [titulo, b.categoria || '', b.etiqueta || '', b.sinopsis || '', b.descripcion || '', b.cita || '', b.ficha || '',
     b.precio || '', b.boton_texto || 'Comprar', b.boton_enlace || '', color, parseInt(b.orden, 10) || 0, b.visible === 'on',
-    (b.adelanto_titulo || '').trim(), b.adelanto || ''];
+    (b.adelanto_titulo || '').trim(), b.adelanto || '',
+    (b.boton2_texto || '').trim(), (b.boton2_precio || '').trim(), (b.boton2_enlace || '').trim()];
   const nuevaImg = await guardarImagen(req.file);
   if (id) {
     const slug = await slugUnico('libros', titulo, id);
     await q(`UPDATE libros SET titulo=$1, categoria=$2, etiqueta=$3, sinopsis=$4, descripcion=$5, cita=$6, ficha=$7, precio=$8,
-             boton_texto=$9, boton_enlace=$10, color=$11, orden=$12, visible=$13, adelanto_titulo=$14, adelanto=$15, slug=$16,
-             portada_id = COALESCE($17, portada_id) WHERE id=$18`, [...vals, slug, nuevaImg, id]);
+             boton_texto=$9, boton_enlace=$10, color=$11, orden=$12, visible=$13, adelanto_titulo=$14, adelanto=$15,
+             boton2_texto=$16, boton2_precio=$17, boton2_enlace=$18, slug=$19,
+             portada_id = COALESCE($20, portada_id) WHERE id=$21`, [...vals, slug, nuevaImg, id]);
   } else {
     const slug = await slugUnico('libros', titulo);
-    await q(`INSERT INTO libros (titulo, categoria, etiqueta, sinopsis, descripcion, cita, ficha, precio, boton_texto, boton_enlace, color, orden, visible, adelanto_titulo, adelanto, slug, portada_id)
-             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17)`, [...vals, slug, nuevaImg]);
+    await q(`INSERT INTO libros (titulo, categoria, etiqueta, sinopsis, descripcion, cita, ficha, precio, boton_texto, boton_enlace, color, orden, visible, adelanto_titulo, adelanto, boton2_texto, boton2_precio, boton2_enlace, slug, portada_id)
+             VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20)`, [...vals, slug, nuevaImg]);
   }
   res.redirect('/admin/libros?ok=' + encodeURIComponent('Libro guardado.'));
 });
